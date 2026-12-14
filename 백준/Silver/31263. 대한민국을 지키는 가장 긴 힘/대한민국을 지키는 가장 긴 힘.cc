@@ -12,7 +12,7 @@ void sol(void) {
 	int n; std::cin >> n;
 	std::vector<char> str(n); for (char& ch : str) std::cin >> ch;
 	int hundred = -1, ten = -1, one = -1;
-	int ans = 0;
+	long long ans = 0;
 	for (int i = n - 1; i > -1; i--) {
 		if (one == -1) one = str[i] - '0';
 		else if (ten == -1) ten = str[i] - '0';
@@ -27,11 +27,13 @@ void sol(void) {
 			one = hundred; ten = -1; hundred = -1;
 		}
 		else if (hundred * 100 + ten * 10 + one > 641) {
-			one = hundred; ten = -1; hundred = -1;
-		}
-		else if (hundred * 100 + ten * 10 + one > 641) {
 			ans++;
-			one = -1; ten = -1; hundred = -1;
+			if (ten == 0) {
+				one = 0; ten = hundred; hundred = -1;
+			}
+			else {
+				one = hundred; ten = -1; hundred = -1;
+			}
 		}
 		else if (hundred != -1 && ten != -1 && one != -1) {
 			ans++; hundred = -1; ten = -1; one = -1;
