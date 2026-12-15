@@ -15,7 +15,7 @@ void sol(void) {
 		int a, b; std::cin >> a >> b;
 		vec[a] = b;
 	}
-	std::vector<std::vector<int>> dp(501, std::vector<int>(501,1));
+	std::vector<int> dp(501,1);
 	int max_val = 1;
 	for (int i = 2; i < 501; i++) {
 		if (vec[i] == 0) continue;
@@ -23,15 +23,14 @@ void sol(void) {
 		for (int j = 1; j < i; j++) {
 			if (vec[j] == 0)continue;
 			if (vec[i] > vec[j]) {
-				dp[i][j] = dp[j][j] + 1;
-				if (max_val < dp[i][j]) max_val = dp[i][j];
+				if (max_val < dp[j]+1) max_val = dp[j] + 1;
 			}
 		}
-		dp[i][i] = max_val;
+		dp[i] = max_val;
 	}
 	max_val = 0;
 	for (int i = 0; i < 501; i++) {
-		if (max_val < dp[i][i]) max_val = dp[i][i];
+		if (max_val < dp[i]) max_val = dp[i];
 	}
 	std::cout << n-max_val;
 }
