@@ -12,8 +12,7 @@
 void sol(void) {
 	int n; std::cin >> n;
 	std::vector<int> vec(n); for (int& elem : vec) std::cin >> elem;
-	std::unordered_map<int, int> mp;
-	mp.reserve(2*1e5);
+	std::map<int, int> mp;
 	mp[vec[0]] = 1;
 	int p1 = 0, p2 = 1;
 	long long ans = 0;

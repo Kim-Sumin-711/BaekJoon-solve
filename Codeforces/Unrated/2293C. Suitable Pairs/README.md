@@ -4,14 +4,14 @@
 
 ### 성능 요약
 
-메모리: 2900 KB, 시간: 2000 ms, 언어: C++
+메모리: 3700 KB, 시간: 187 ms, 언어: C++
 
 ### 분류
 
-data structures, math
+data structures, implementation, math, two pointers
 
 ### 제출 일자
 
-2026년 12월 15일 01:43:35
+2026년 12월 16일 12:23:07
 
 > 출처: Codeforces, https://codeforces.com/
