@@ -21,17 +21,19 @@ int main(void) {
 	int n; std::cin >> n;
 	std::vector<int> vec(n), ans_vec(n);
 	for (int& elem : vec) std::cin >> elem;
-	std::priority_queue<std::pair<int,int>,std::vector<std::pair<int,int>>, std::greater<std::pair<int,int>>> qu; // height, num
-	for (int i = n - 1; i > -1; i--) {
-		while (qu.empty() == false) {
-			int height = qu.top().first, num = qu.top().second;
+	std::stack<std::pair<int, int>> st; //num, height
+	for (int i = 0; i < n; i++) {
+		while (st.empty() == false) {
+			int num = st.top().first, height = st.top().second;
 			if (height <= vec[i]) {
-				ans_vec[num] = i + 1;
-				qu.pop();
+				st.pop();
 			}
-			else break;
+			else {
+				ans_vec[i] = num;
+				break;
+			}
 		}
-		qu.push({ vec[i],i });
+		st.push({ i + 1,vec[i] });
 	}
 	for (int& elem : ans_vec) std::cout << elem << ' ';
 	return 0;
