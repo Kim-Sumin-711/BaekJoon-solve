@@ -33,8 +33,8 @@ int main(void) {
 	while (m--) {
 		int func_type, a, b; std::cin >> func_type >> a >> b;
 		if (func_type == 0) {
-			if (a == b) continue;
 			int a_mama = find_your_mama(a, vec), b_mama = find_your_mama(b, vec);
+			if (a_mama == b_mama) continue;
 			if (size_vec[a_mama] > size_vec[b_mama]) {
 				vec[b_mama] = a_mama;
 				size_vec[a_mama] += size_vec[b_mama];
