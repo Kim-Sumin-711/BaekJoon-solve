@@ -38,6 +38,7 @@ int main(void) {
 		while (qu.empty() == false) {
 			int now_cost = qu.top().first, now_city = qu.top().second;
 			qu.pop();
+			if (now_cost > cost_vec[i][now_city]) continue;
 			for (const std::pair<int,int>& next_city : graph[now_city]) {
 				int next_city_num = next_city.first, road_cost = next_city.second;
 				if (cost_vec[i][next_city_num] > now_cost + road_cost) {
