@@ -24,7 +24,6 @@ int main(void) {
 		int coin; std::cin >> coin;
 		if (coin <= k) coins.push_back(coin);
 	}
-	std::sort(coins.begin(), coins.end());
 	for (int coin : coins) {
 		for (int p = 1; p < k+1; p++) {
 			if (p == coin) {
