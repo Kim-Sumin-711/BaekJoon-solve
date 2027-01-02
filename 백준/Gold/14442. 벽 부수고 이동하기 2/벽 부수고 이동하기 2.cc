@@ -44,7 +44,6 @@ int main(void) {
 	while (qu.empty() == false) {
 		quelem now = qu.front();
 		qu.pop();
-		if (now.cost > costvec[now.x][now.y][now.k]) continue;
 		for (const std::pair<int, int>& dir : dirvec) {
 			int dx = now.x + dir.first, dy = now.y + dir.second;
 			if (validpos({dx,dy}, n, m)) {
